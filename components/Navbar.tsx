@@ -18,7 +18,7 @@ const Navbar = () => {
 
   return (
     <nav className="bg-white/95 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
-      <div className="static bg-blue-500 text-white text-center py-1">
+      <div className="static bg-slate-900 text-white text-center py-1">
         <p>This is a preview build. Just for design and layout review. </p>
       </div>
       <div className="container-custom">
