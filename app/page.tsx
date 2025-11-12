@@ -12,11 +12,10 @@ const highlights = [
   {
     icon: BookOpen,
     title: 'Academic Excellence',
-    description: 'Comprehensive curriculum designed to foster critical thinking, creativity, and academic achievement across all subjects.',
+    description: "Rigorous curriculum designed to challenge and inspire, with personalized attention to each student's learning journey.",
     features: [
       'CBSE Board Curriculum',
       'Advanced STEM Programs',
-      'International Exchange Programs',
       'Personalized Learning Approach'
     ]
   },
@@ -26,22 +25,52 @@ const highlights = [
     description: 'Diverse programs that develop leadership, teamwork, and creative expression beyond the classroom.',
     features: [
       'Debate and Oratory Clubs',
-      'Music and Arts Programs',
       'Drama and Theater',
-      'Technology and Robotics'
+      'Technology and Robotics',
+      'Community Service'
     ]
   },
   {
     icon: Trophy,
-    title: 'Student Life',
-    description: 'Vibrant campus community with modern facilities and programs that support holistic development.',
+    title: 'Innovation & Leadership',
+    description: "Cultivating critical thinking, creativity, and leadership skills to prepare students for tomorrow's challenges.",
     features: [
       'Sports and Athletics',
       'Cultural Festivals',
-      'Community Service',
-      'Leadership Development'
+      'Music and Arts Programs',
+      'Leadership Development',
     ]
-  }
+  },
+  {
+    icon: Award,
+    title: 'Recognition & Honors',
+    description: 'Awarding students for their outstanding contributions and achievements in academics, co-curricular activities, and sports.',
+    features: [
+      'CBSE Board Honors',
+      'Inter-School Athletic Championships',
+      'National Scholarships'
+    ]
+  },
+  {
+    icon: Calendar,
+    title: 'Extracurricular Events',
+    description: 'Organizing a variety of events to promote community spirit, collaboration, and the development of new skills.',
+    features: [
+      'School-wide Cultural Festivals',
+      'Inter-School Sports Competitions',
+      'Community Service Projects'
+    ]
+  },
+  {
+    icon: MapPin,
+    title: 'Community Engagement',
+    description: 'Promoting a sense of belonging and collaboration among students through various community initiatives.',
+    features: [
+      'School-wide Community Service Projects',
+      'Inter-School Collaboration',
+      'Local Community Outreach'
+    ]
+  },
 ];
 
 const achievements = [
@@ -62,7 +91,13 @@ const achievements = [
     description: 'Three of our students were selected as finalists in the National Science Fair for their innovative projects.',
     year: '2024',
     type: 'recognition' as const
-  }
+  },
+  {
+    title: 'Inter-School Debate Championships',
+    description: 'Our inter-school debate team won the Karnataka State Championship for the second consecutive year.',
+    year: '2023',
+    type: 'recognition' as const
+  },
 ];
 
 const galleryImages = [
@@ -80,6 +115,21 @@ const galleryImages = [
     image: 'https://images.pexels.com/photos/1181772/pexels-photo-1181772.jpeg',
     title: 'Athletic Excellence',
     category: 'Sports'
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600&q=80',
+    title: 'Modern Classrooms',
+    category: 'Classrooms'
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80',
+    title: 'Sports Excellence',
+    category: 'Sports'
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?w=600&q=80',
+    title: 'Innovation Labs',
+    category: 'Facilities'
   },
   {
     image: 'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg',
@@ -144,7 +194,7 @@ export default function Home() {
             className="text-center mb-16"
           >
             <h2 className="font-playfair text-3xl md:text-5xl font-bold text-navy mb-4">
-              Why Choose Crestwood?
+              Our Pillars of Excellence
             </h2>
             <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
               Discover what makes our educational approach unique and how we prepare students for success in the 21st century.
@@ -184,7 +234,7 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {achievements.map((achievement, index) => (
               <AchievementCard
                 key={achievement.title}
@@ -221,8 +271,9 @@ export default function Home() {
             </Link>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {galleryImages.map((item, index) => (
+          <div className="flex flex-wrap justify-center gap-5">
+              {galleryImages.map((item, index) => (
+            <div className="w-full md:w-1/2 lg:w-1/3 xl:w-1/4">
               <GalleryCard
                 key={index}
                 image={item.image}
@@ -231,6 +282,7 @@ export default function Home() {
                 onClick={() => {}}
                 delay={index * 0.1}
               />
+            </div>
             ))}
           </div>
         </div>
